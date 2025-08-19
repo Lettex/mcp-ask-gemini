@@ -64,7 +64,7 @@ async function main() {
 }
 
 main().catch((err) => {
-    console.error("Failed to start mcp-gemini:", err);
+    console.error("Failed to start mcp-ask-gemini:", err);
     process.exit(1);
 });
 

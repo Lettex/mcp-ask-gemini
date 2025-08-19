@@ -39,7 +39,7 @@ function stripThinking(text: string): string {
 }
 
 export function createServer(config: GeminiConfig) {
-    const server = new McpServer({name: "mcp-gemini", version: "0.1.0"});
+    const server = new McpServer({name: "mcp-ask-gemini", version: "0.1.0"});
 
     let model: GenerativeModel;
     try {
