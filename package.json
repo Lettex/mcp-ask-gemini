@@ -37,7 +37,7 @@
     "multi-model",
     "server"
   ],
-  "author": "",
+  "author": "Konstantin Safronov",
   "license": "MIT",
   "dependencies": {
     "@google/generative-ai": "^0.21.0",
