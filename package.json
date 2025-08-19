@@ -1,0 +1,50 @@
+{
+  "name": "mcp-ask-gemini",
+  "version": "0.1.0",
+  "description": "An MCP server exposing a single ask_gemini tool powered by Google's Gemini API",
+  "type": "module",
+  "bin": {
+    "mcp-ask-gemini": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "config",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rimraf dist",
+    "prepublishOnly": "npm run build",
+    "start": "node dist/cli.js"
+  },
+  "keywords": [
+    "mcp",
+    "model context protocol",
+    "gemini",
+    "google generative ai",
+    "llm",
+    "server"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@google/generative-ai": "^0.21.0",
+    "@modelcontextprotocol/sdk": "^1.17.3",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.4.0"
+  }
+}
+
