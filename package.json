@@ -1,7 +1,7 @@
 {
   "name": "mcp-ask-gemini",
   "version": "0.1.0",
-  "description": "An MCP server exposing a single ask_gemini tool powered by Google's Gemini API",
+  "description": "MCP server enabling LLMs to consult with Google's Gemini models for additional insights and alternative perspectives",
   "type": "module",
   "bin": {
     "mcp-ask-gemini": "dist/cli.js"
@@ -32,6 +32,9 @@
     "gemini",
     "google generative ai",
     "llm",
+    "llm consultation",
+    "ai collaboration",
+    "multi-model",
     "server"
   ],
   "author": "",

@@ -1,7 +1,18 @@
 ## mcp-ask-gemini
 
-An MCP server that exposes a single tool `ask_gemini` to query Google's Gemini models using the official
-`@google/generative-ai` SDK.
+An MCP server that enables LLMs to consult with Google's Gemini models for additional insights, analysis, or alternative
+perspectives. This allows AI assistants to leverage multiple LLM capabilities by querying Gemini models through the
+official `@google/generative-ai` SDK.
+
+### Use Cases
+
+This MCP server enables powerful LLM-to-LLM consultation scenarios:
+
+- **Second Opinion**: Get alternative perspectives on complex problems
+- **Specialized Analysis**: Leverage Gemini's strengths for specific domains
+- **Cross-Model Validation**: Compare responses between different AI models
+- **Enhanced Reasoning**: Use Gemini as a reasoning partner for complex tasks
+- **Research Assistance**: Consult Gemini for additional insights during research
 
 ### Features
 
@@ -16,12 +27,12 @@ An MCP server that exposes a single tool `ask_gemini` to query Google's Gemini m
 
 You can run directly with npx:
 
-- npx mcp-ask-gemini --api-key $GOOGLE_API_KEY --model gemini-1.5-pro
+- npx mcp-ask-gemini --api-key $GOOGLE_API_KEY --model models/gemini-2.5-flash-lite
 
 Or install locally:
 
 - npm install mcp-ask-gemini
-- npx mcp-ask-gemini --api-key $GOOGLE_API_KEY --model gemini-1.5-pro
+- npx mcp-ask-gemini --api-key $GOOGLE_API_KEY --model models/gemini-2.5-flash-lite
 
 ### Configuration
 
@@ -31,7 +42,8 @@ there is user-overridable.
 Required:
 
 - --api-key or env API_KEY
-- --model or env MODEL (e.g., gemini-1.5-pro, gemini-1.5-flash). Defaults to config/defaults.json if not provided.
+- --model or env MODEL (e.g., models/gemini-2.5-flash-lite, models/gemini-2.5-pro). Defaults to config/defaults.json if
+  not provided.
 
 Optional:
 
@@ -45,24 +57,112 @@ Optional:
 Examples:
 
 - npx mcp-ask-gemini --api-key $GOOGLE_API_KEY --model gemini-1.5-pro
-- API_KEY=$GOOGLE_API_KEY MODEL=gemini-1.5-flash npx mcp-ask-gemini
-- API_KEY=$GOOGLE_API_KEY MODEL=gemini-1.5-pro SYSTEM_PROMPT="You are a helpful assistant." npx mcp-ask-gemini
+- API_KEY=$GOOGLE_API_KEY MODEL=models/gemini-2.5-flash-lite npx mcp-ask-gemini
+- API_KEY=$GOOGLE_API_KEY MODEL=models/gemini-2.5-flash-lite SYSTEM_PROMPT="You are a helpful assistant." npx
+  mcp-ask-gemini
 - API_KEY=$GOOGLE_API_KEY npx mcp-ask-gemini  (uses default model and generation settings)
 
 ### MCP Tool: ask_gemini
 
-- name: ask_gemini
-- input: { prompt: string }
-- output: Gemini model text response (or an error message with isError=true)
+The server exposes a single tool that allows LLMs to consult with Gemini models:
+
+- **name**: `ask_gemini`
+- **input**: `{ prompt: string }`
+- **output**: Gemini model text response (or an error message with isError=true)
+
+#### JSON Schema Examples
+
+**Tool Request:**
+
+```json
+{
+  "method": "tools/call",
+  "params": {
+    "name": "ask_gemini",
+    "arguments": {
+      "prompt": "What are the key differences between transformer and RNN architectures?"
+    }
+  }
+}
+```
+
+**Successful Response:**
+
+```json
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Transformers and RNNs differ in several key ways:\n\n1. **Architecture**: Transformers use self-attention mechanisms while RNNs process sequences step-by-step...\n\n2. **Parallelization**: Transformers can process all tokens simultaneously, while RNNs must process sequentially..."
+    }
+  ]
+}
+```
+
+**Error Response:**
+
+```json
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Authentication error with Google Gemini API. Please verify your API key. Details: Invalid API key provided"
+    }
+  ],
+  "isError": true
+}
+```
 
 ### Using with MCP clients
 
 This server uses stdio transport, so configure your MCP client to launch the command and connect via stdio.
 
-Example (MCP Inspector):
+#### Claude Desktop Configuration
 
-- Command: npx
-- Args: mcp-ask-gemini --api-key $GOOGLE_API_KEY --model gemini-1.5-pro
+Add to your `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "ask-gemini": {
+      "command": "npx",
+      "args": [
+        "mcp-ask-gemini",
+        "--api-key",
+        "your-google-api-key-here",
+        "--model",
+        "gemini-1.5-pro"
+      ]
+    }
+  }
+}
+```
+
+#### MCP Inspector Configuration
+
+- **Command**: `npx`
+- **Args**: `["mcp-ask-gemini", "--api-key", "$GOOGLE_API_KEY", "--model", "models/gemini-2.5-flash-lite"]`
+
+#### Environment Variable Configuration
+
+```json
+{
+  "mcpServers": {
+    "ask-gemini": {
+      "command": "npx",
+      "args": [
+        "mcp-ask-gemini"
+      ],
+      "env": {
+        "API_KEY": "your-google-api-key-here",
+        "MODEL": "gemini-1.5-pro",
+        "SYSTEM_PROMPT": "You are a helpful research assistant.",
+        "TEMPERATURE": "0.7"
+      }
+    }
+  }
+}
+```
 
 ### Error Handling
 
@@ -77,7 +177,7 @@ The server returns useful messages for:
 
 - npm install
 - npm run build
-- node dist/cli.js --api-key $GOOGLE_API_KEY --model gemini-1.5-pro
+- node dist/cli.js --api-key $GOOGLE_API_KEY --model models/gemini-2.5-flash-lite
 
 ### Environment Variables
 

@@ -3,9 +3,9 @@ import {StdioServerTransport} from "@modelcontextprotocol/sdk/server/stdio.js";
 import {z} from "zod";
 import {GoogleGenerativeAI, GenerativeModel} from "@google/generative-ai";
 
-const description = "Query Google's Gemini model and get a response";
-const title = "Ask Gemini";
-const describe = "User query to send to Gemini";
+const description = "Enables LLMs to consult with Google's Gemini models for additional insights, analysis, or alternative perspectives";
+const title = "Consult Gemini";
+const describe = "Query or prompt to send to Gemini for consultation";
 
 export interface GeminiConfig {
     apiKey: string;
